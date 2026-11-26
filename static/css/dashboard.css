@@ -1,0 +1,587 @@
+
+/* Universal Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #1f2937;
+}
+
+
+/* Header */
+
+.header {
+    width: 100%;
+    min-height: 82px;
+    background-color: white;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 5.5%;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 36px;
+    height: 36px;
+
+    background-color: #2563eb;
+    color: white;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.brand p {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.student-count {
+    color: #2563eb;
+    background-color: #eff6ff;
+
+    padding: 10px 16px;
+    border-radius: 20px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* Main Container */
+
+.container {
+    width: 88%;
+    margin: 35px auto 80px;
+}
+
+
+/* Navigation */
+
+.navigation {
+    display: flex;
+    align-items: center;
+
+    width: fit-content;
+
+    background-color: #f1f2f4;
+
+    padding: 4px;
+    border-radius: 30px;
+
+    margin-bottom: 25px;
+}
+
+.navigation a {
+    text-decoration: none;
+
+    padding: 8px 32px;
+
+    color: #555;
+    font-size: 14px;
+
+    border-radius: 25px;
+
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: #2563eb;
+}
+
+.navigation .active {
+    background-color: white;
+    color: #111;
+
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+
+
+/* Welcome Banner */
+
+.welcome-banner {
+    width: 100%;
+    min-height: 108px;
+
+    background: linear-gradient(
+        110deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    border-radius: 23px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 25px;
+
+    color: white;
+
+    margin-bottom: 25px;
+}
+
+.welcome-icon {
+    font-size: 30px;
+}
+
+.welcome-banner h1 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.welcome-banner p {
+    font-size: 15px;
+    color: #dbeafe;
+}
+
+
+/* Statistics Container */
+
+.stats-container {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 23px;
+
+    margin-bottom: 24px;
+}
+
+
+/* Statistics Cards */
+
+.stat-card {
+    background-color: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 13px;
+
+    padding: 25px;
+
+    min-height: 143px;
+
+    box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 12px;
+}
+
+.stat-top p {
+    color: #555;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 24px;
+    color: #111;
+
+    margin-bottom: 7px;
+}
+
+.stat-description {
+    color: #777;
+    font-size: 12px;
+}
+
+
+/* Icons */
+
+.icon {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.blue {
+    color: #3975a5;
+    background-color: #eff6ff;
+}
+
+.green {
+    color: #26976b;
+    background-color: #ecfdf5;
+}
+
+.red {
+    color: #c45a5a;
+    background-color: #fef2f2;
+}
+
+.purple {
+    color: #8850b5;
+    background-color: #faf5ff;
+}
+
+
+/* Quick Actions Section */
+
+.quick-actions {
+    width: 100%;
+
+    background-color: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 13px;
+
+    padding: 22px 24px 24px;
+
+    box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+
+    margin-bottom: 24px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: #777;
+}
+
+
+/* Action Cards */
+
+.actions-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 17px;
+}
+
+.action-card {
+    text-decoration: none;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 23px;
+
+    padding: 17px;
+
+    min-height: 110px;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: 0.3s;
+}
+
+.action-card:hover {
+    border-color: #2563eb;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+}
+
+.action-icon {
+    width: 30px;
+    height: 30px;
+
+    font-size: 23px;
+
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 5px;
+
+    background: transparent;
+}
+
+.action-card h3 {
+    color: #222;
+    font-size: 16px;
+
+    font-weight: 500;
+
+    margin-bottom: 6px;
+}
+
+.action-card p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* Recently Registered Students Table */
+
+.recent-students {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.recent-students table {
+    width: 100%;
+    min-width: 650px;
+
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.recent-students th,
+.recent-students td {
+    padding: 15px 18px;
+
+    text-align: left;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    font-size: 14px;
+}
+
+.recent-students th {
+    background-color: #f8fafc;
+
+    color: #374151;
+
+    font-weight: 600;
+}
+
+.recent-students td {
+    color: #6b7280;
+}
+
+.recent-students tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.recent-students tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* Footer */
+
+.footer {
+    width: 100%;
+
+    min-height: 70px;
+
+    background-color: white;
+
+    border-top: 1px solid #e5e7eb;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 5.5%;
+
+    color: #888;
+    font-size: 14px;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 1000px) {
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .actions-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        width: 92%;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .header {
+        height: auto;
+        padding: 18px 5%;
+    }
+
+    .student-count {
+        display: none;
+    }
+    
+/* Header Actions */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Logout Button */
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 17px;
+
+    background-color: #fef2f2;
+    color: #dc2626;
+
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.logout-btn span {
+    font-size: 18px;
+}
+
+.logout-btn:hover {
+    background-color: #dc2626;
+    color: white;
+    border-color: #dc2626;
+    transform: translateY(-2px);
+}
+
+/* Responsive Header */
+
+@media (max-width: 600px) {
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .logout-btn {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+}
+
+
+    .brand h2 {
+        font-size: 16px;
+    }
+
+    .brand p {
+        font-size: 12px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 25px auto 40px;
+    }
+
+    .navigation {
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .navigation a {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .welcome-banner {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 18px;
+    }
+
+    .welcome-banner p {
+        font-size: 12px;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .actions-container {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions {
+        padding: 18px 15px;
+    }
+
+    .recent-students th,
+    .recent-students td {
+        padding: 12px;
+        font-size: 12px;
+       
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+        text-align: center;
+        font-size: 12px;
+    }
+}

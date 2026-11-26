@@ -1,0 +1,326 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f7f8fc;
+    color: #222;
+}
+
+/* Navigation */
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5%;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.navbar h2 {
+    color: #4935e8;
+    font-size: 23px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.signin {
+    border: 1px solid #ddd;
+    color: #333;
+    background: white;
+}
+
+.signin:hover {
+    border-color: #5035ed;
+    color: #5035ed;
+}
+
+.signup {
+    background: #5035ed;
+    color: white;
+}
+
+.signup:hover {
+    background: #3922c9;
+}
+
+/* Main */
+.main-container {
+    width: 100%;
+    padding: 45px 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #111;
+}
+
+.heading p {
+    color: #777;
+    font-size: 15px;
+}
+
+/* Registration card */
+.registration-card {
+    max-width: 700px;
+    width: 100%;
+    margin: auto;
+    padding: 35px 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* Role selection */
+.role-selection {
+    display: flex;
+    margin-bottom: 30px;
+    background: #f5f5f7;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.role-selection button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    font-size: 14px;
+    background: #f0f0f2;
+    color: #333;
+}
+
+.role-selection .active {
+    background: #5035ed;
+    color: white;
+}
+
+/* Form */
+h3 {
+    font-size: 18px;
+    margin: 20px 0;
+    color: #333;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #333;
+}
+
+.form-group label span {
+    color: #e53935;
+}
+
+.form-group input:not([type="file"]) {
+    width: 100%;
+    height: 44px;
+    padding: 10px;
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #5035ed;
+    box-shadow: 0 0 0 3px rgba(80,53,237,0.10);
+}
+
+.form-group small {
+    margin-top: 7px;
+    color: #777;
+    font-size: 12px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e8e8e8;
+    margin: 28px 0;
+}
+
+/* File uploads */
+.upload-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.upload-grid input[type="file"] {
+    width: 100%;
+    font-size: 13px;
+    color: #666;
+}
+
+.upload-grid input[type="file"]::file-selector-button {
+    padding: 10px 13px;
+    border: none;
+    background: #f0efff;
+    color: #4935e8;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+/* Django messages */
+.message {
+    padding: 13px 15px;
+    margin-bottom: 18px;
+    border-radius: 7px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.message p {
+    margin-top: 5px;
+}
+
+.message.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.message.warning {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.message.info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* Register button */
+.register-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    background: #5035ed;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-btn:hover {
+    background: #3922c9;
+    transform: translateY(-2px);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+    color: #777;
+}
+
+.login-link a {
+    color: #5035ed;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 12px 15px;
+    }
+
+    .navbar h2 {
+        font-size: 16px;
+    }
+
+    .nav-buttons {
+        gap: 7px;
+    }
+
+    .nav-buttons a {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .main-container {
+        padding: 30px 12px;
+    }
+
+    .heading h1 {
+        font-size: 25px;
+    }
+
+    .registration-card {
+        padding: 25px 18px;
+    }
+
+    .form-grid,
+    .upload-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .role-selection button {
+        font-size: 12px;
+        padding: 13px 5px;
+    }
+}
+
+@media (max-width: 360px) {
+    .navbar h2 {
+        font-size: 14px;
+    }
+
+    .nav-buttons a {
+        padding: 8px;
+        font-size: 11px;
+    }
+}

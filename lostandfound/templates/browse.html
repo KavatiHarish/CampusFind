@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFind - Lost & Found</title>
+    <link rel="stylesheet" href="{% static 'css/browse.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">W</span>
+            <h2>CampusFind</h2>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'report' %}">Submit Item</a>
+            <a href="{% url 'browse' %}">Items List</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+        </div>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="logout-btn" type="submit">⇥ Logout</button>
+        </form>
+
+    </nav>
+
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+
+        <h2 class="page-title">Lost & Found Items</h2>
+
+        <!-- DJANGO MESSAGES -->
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+
+
+        <!-- ================================= -->
+        <!-- POTENTIAL ITEM MATCHES -->
+        <!-- ================================= -->
+
+        <section class="matches-section">
+
+            <h2>🔍 Potential Item Matches</h2>
+
+            <p>
+                Our system identifies possible matches between lost
+                and found items.
+            </p>
+
+            {% for match in matches %}
+
+                <div class="match-card">
+
+                    <div class="match-header">
+
+                        <h3>Potential Match Found</h3>
+
+                        <span class="match-score">
+                            {{ match.match_score|floatformat:0 }}% Match
+                        </span>
+
+                    </div>
+
+                    <!-- MATCH DETAILS -->
+                    <div class="match-details">
+
+                        <div>
+                            <strong>Lost Item</strong>
+                            <p>{{ match.lost_item.title }}</p>
+                            <small>{{ match.lost_item.location }}</small>
+                        </div>
+
+                        <div>
+                            <strong>Found Item</strong>
+                            <p>{{ match.found_item.title }}</p>
+                            <small>{{ match.found_item.location }}</small>
+                        </div>
+
+                    </div>
+
+                    <p class="match-info">
+                        This is a potential match.
+                        Please verify ownership before proceeding.
+                    </p>
+
+
+                    <!-- LOST ITEM OWNER: SUBMIT CLAIM -->
+                    {% if match.can_claim %}
+
+                        <div class="claim-panel">
+
+                            <h4>Verify Your Ownership</h4>
+
+                            <p>
+                                Enter unique details that help identify
+                                your lost item.
+                            </p>
+
+                            <form method="POST"
+                                  action="{% url 'create_claim' match.id %}"
+                                  enctype="multipart/form-data"
+                                  class="claim-form">
+
+                                {% csrf_token %}
+
+                                <label for="verification-{{ match.id }}">
+                                    Identifying Details
+                                </label>
+
+                                <textarea
+                                    id="verification-{{ match.id }}"
+                                    name="verification_answer"
+                                    rows="4"
+                                    placeholder="Describe unique marks, scratches, stickers or other identifying details..."
+                                    required></textarea>
+
+                                <label for="proof-{{ match.id }}">
+                                    Upload Ownership Proof (Optional)
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="proof-{{ match.id }}"
+                                    name="proof"
+                                    accept="image/*,.pdf">
+
+                                <small>
+                                    You can upload a photograph, receipt,
+                                    or other proof of ownership.
+                                </small>
+
+                                <button type="submit" class="claim-btn">
+                                    Send Claim Request
+                                </button>
+
+                            </form>
+
+                        </div>
+
+
+                    <!-- FINDER INFORMATION -->
+                    {% elif match.is_finder %}
+
+                        <div class="finder-notice">
+
+                            <h4>You Reported This Found Item</h4>
+
+                            <p>
+                                When another student sends a claim request,
+                                you can review their identifying details
+                                in the Incoming Claims section below.
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-message">
+                    <p>No potential matches found yet.</p>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- INCOMING CLAIMS -->
+        <!-- ================================= -->
+
+        <section class="claims-section">
+
+            <h2 id="claims2">📩 Incoming Claims</h2>
+
+            <p>
+                Review claim requests submitted by other students
+                for your found items.
+            </p>
+
+            {% for claim in incoming_claims %}
+
+                <div class="match-card">
+
+                    <h3>{{ claim.item.title }}</h3>
+
+                    <p>
+                        <strong>Claimant:</strong>
+                        {{ claim.claimant.get_full_name|default:claim.claimant.username }}
+                    </p>
+
+                    <p>
+                        <strong>Identifying Details:</strong>
+                        {{ claim.verification_answer }}
+                    </p>
+
+                    <!-- OWNERSHIP PROOF -->
+                    {% if claim.proof %}
+
+                        <p>
+                            <strong>Uploaded Ownership Proof:</strong>
+                        </p>
+
+                        <a href="{{ claim.proof.url }}" target="_blank">
+                            View Uploaded Proof
+                        </a>
+
+                    {% else %}
+
+                        <p>
+                            <strong>Ownership Proof:</strong>
+                            Not uploaded
+                        </p>
+
+                    {% endif %}
+
+                    <p>
+                        <strong>Claim Status:</strong>
+                        {{ claim.get_status_display }}
+                    </p>
+
+
+                    <!-- ACCEPT OR REJECT -->
+                    {% if claim.status == 'pending' %}
+
+                        <div class="claim-actions">
+
+                            <form method="POST"
+                                  action="{% url 'accept_claim' claim.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="claim-btn">
+                                    Accept Claim
+                                </button>
+
+                            </form>
+
+                            <form method="POST"
+                                  action="{% url 'reject_claim' claim.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="delete-btn">
+                                    Reject Claim
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- ACCEPTED CLAIM -->
+                    {% if claim.status == 'accepted' %}
+
+                        <div class="handover-panel">
+
+                            <h4>Claim Accepted!</h4>
+
+                            <p>
+                                The claim has been accepted.
+                                Arrange the item handover at the selected
+                                campus location.
+                            </p>
+
+                            <!-- HANDOVER LOCATION -->
+                            <p>
+                                <strong>Handover Location:</strong>
+                            </p>
+
+                            <p class="match-info">
+                                📍 {{ claim.handover.handover_location|default:"Location not selected" }}
+                            </p>
+
+                            <!-- FINDER CAN CHANGE LOCATION -->
+                            {% if not claim.handover.finder_confirmed %}
+
+                                <form method="POST"
+                                      action="{% url 'update_handover_location' claim.id %}"
+                                      class="claim-form">
+
+                                    {% csrf_token %}
+
+                                    <label for="location-{{ claim.id }}">
+                                        Change Handover Location
+                                    </label>
+
+                                    <select
+                                        name="handover_location"
+                                        id="location-{{ claim.id }}"
+                                        required>
+
+                                        {% for location in handover_locations %}
+
+                                            <option value="{{ location }}"
+                                                {% if claim.handover.handover_location == location %}
+                                                    selected
+                                                {% endif %}>
+                                                {{ location }}
+                                            </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                    <button type="submit" class="claim-btn">
+                                        Update Location
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+
+                            <!-- FINDER CONFIRMATION -->
+                            {% if claim.handover.finder_confirmed %}
+
+                                <p class="match-info">
+                                    You have confirmed handing over the item.
+                                </p>
+
+                            {% else %}
+
+                                <form method="POST"
+                                      action="{% url 'confirm_handover' claim.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="claim-btn">
+                                        Confirm I Handed Over the Item
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+
+                            <!-- BOTH STUDENTS CONFIRMATION -->
+                            {% if claim.handover.claimant_confirmed and claim.handover.finder_confirmed %}
+
+                                <p class="success-message">
+                                    Item successfully returned!
+                                </p>
+
+                            {% else %}
+
+                                <p class="match-info">
+                                    Waiting for both students to confirm
+                                    the handover.
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- REJECTED CLAIM -->
+                    {% if claim.status == 'rejected' %}
+
+                        <p class="match-info">
+                            This claim request was rejected.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-message">
+                    <p>No incoming claim requests yet.</p>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- MY CLAIMS -->
+        <!-- ================================= -->
+
+        <section class="claims-section">
+
+            <h2 id="claims1">📋 My Claims</h2>
+
+            <p>
+                Track the claim requests you submitted
+                for your lost items.
+            </p>
+
+            {% for claim in my_claims %}
+
+                <div class="match-card">
+
+                    <h3>{{ claim.item.title }}</h3>
+
+                    <p>
+                        <strong>Finder:</strong>
+                        {{ claim.item.posted_by.get_full_name|default:claim.item.posted_by.username }}
+                    </p>
+
+                    <p>
+                        <strong>Identifying Details:</strong>
+                        {{ claim.verification_answer }}
+                    </p>
+
+                    {% if claim.proof %}
+
+                        <p>
+                            <strong>Your Uploaded Proof:</strong>
+                            <a href="{{ claim.proof.url }}" target="_blank">
+                                View Proof
+                            </a>
+                        </p>
+
+                    {% endif %}
+
+                    <p>
+                        <strong>Claim Status:</strong>
+                        {{ claim.get_status_display }}
+                    </p>
+
+
+                    <!-- PENDING -->
+                    {% if claim.status == 'pending' %}
+
+                        <p class="match-info">
+                            Your claim request has been sent.
+                            Waiting for the finder to respond.
+                        </p>
+
+                    {% endif %}
+
+
+                    <!-- REJECTED -->
+                    {% if claim.status == 'rejected' %}
+
+                        <p class="match-info">
+                            The finder rejected your claim request.
+                        </p>
+
+                    {% endif %}
+
+
+                    <!-- ACCEPTED -->
+                    {% if claim.status == 'accepted' %}
+
+                        <div class="handover-panel">
+
+                            <h4>Your Claim Was Accepted!</h4>
+
+                            <p>
+                                Your item is ready to be collected.
+                                Please visit the following location
+                                to receive your item.
+                            </p>
+
+                            <!-- DISPLAY SELECTED LOCATION -->
+                            <p>
+                                <strong>Handover Location:</strong>
+                            </p>
+
+                            <p class="match-info">
+                                📍 {{ claim.handover.handover_location|default:"Location not selected" }}
+                            </p>
+
+
+                            <!-- CLAIMANT CONFIRMATION -->
+                            {% if claim.handover.claimant_confirmed %}
+
+                                <p class="match-info">
+                                    You confirmed receiving the item.
+                                </p>
+
+                            {% else %}
+
+                                <form method="POST"
+                                      action="{% url 'confirm_handover' claim.id %}">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="claim-btn">
+                                        Confirm I Received the Item
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+
+                            <!-- BOTH STUDENTS CONFIRMATION -->
+                            {% if claim.handover.claimant_confirmed and claim.handover.finder_confirmed %}
+
+                                <p class="success-message">
+                                    Item successfully returned!
+                                </p>
+
+                            {% else %}
+
+                                <p class="match-info">
+                                    Waiting for both students to confirm
+                                    the handover.
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-message">
+                    <p>You haven't submitted any claims yet.</p>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- ALL REPORTED ITEMS -->
+        <!-- ================================= -->
+
+        <h2 class="page-title">All Reported Items</h2>
+
+        <div class="items-grid">
+
+            {% for item in items %}
+
+                <div class="item-card">
+
+                    <div class="card-header">
+
+                        <h3>{{ item.title }}</h3>
+
+                        <span class="status {{ item.item_type }}">
+                            {{ item.get_item_type_display }}
+                        </span>
+
+                    </div>
+
+                    <p class="description">
+                        {{ item.description|default:"No description available." }}
+                    </p>
+
+                    <!-- ITEM IMAGE -->
+                    {% with photo=item.photos.first %}
+
+                        {% if photo %}
+
+                            <div class="item-image">
+
+                                <img src="{{ photo.image.url }}"
+                                     alt="{{ item.title }}">
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endwith %}
+
+
+                    <!-- ITEM DETAILS -->
+                    <div class="details">
+
+                        <p>
+                            <strong>Category:</strong>
+                            {{ item.category }}
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            {{ item.location|default:"Not specified" }}
+                        </p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            {{ item.item_date|default:"Not specified" }}
+                        </p>
+
+                        <p>
+                            <strong>Report Status:</strong>
+                            {{ item.get_status_display }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-message">
+
+                    <h2>No Items Found!</h2>
+
+                    <p>
+                        Currently, there are no lost or found items.
+                    </p>
+
+                    <a href="{% url 'report' %}">
+                        Report an Item
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

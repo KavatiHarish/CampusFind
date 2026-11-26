@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System - Registration</title>
+    <link rel="stylesheet" href="{% static 'css/registration.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Campus Find</h2>
+
+        <div class="nav-buttons">
+            <a href="{% url 'login' %}" class="signin">Sign In</a>
+            <a href="{% url 'register' %}" class="signup">Sign Up</a>
+        </div>
+    </nav>
+
+    <main class="main-container">
+
+        <div class="heading">
+            <h1>Create Account</h1>
+            <p>Enter your details to register as a student</p>
+        </div>
+
+        <div class="registration-card">
+
+            <div class="role-selection">
+                <button type="button" class="active">I am a Student</button>
+                <button type="button" disabled title="Not available yet">
+                    I am Kitchen Staff
+                </button>
+            </div>
+
+            <form method="POST"
+                  action="{% url 'register' %}"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <!-- Django success and error messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="message {{ message.tags }}" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- Form validation errors -->
+                {% if form.errors %}
+                    <div class="message error" role="alert">
+                        <strong>Please correct the following errors:</strong>
+
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <p>{{ field.label }}: {{ error }}</p>
+                            {% endfor %}
+                        {% endfor %}
+
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <h3>Basic Information</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>First Name <span>*</span></label>
+                        <input type="text" name="first_name"
+                               value="{{ form.first_name.value|default:'' }}"
+                               placeholder="Enter first name"
+                               autocomplete="given-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Last Name <span>*</span></label>
+                        <input type="text" name="last_name"
+                               value="{{ form.last_name.value|default:'' }}"
+                               placeholder="Enter last name"
+                               autocomplete="family-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address <span>*</span></label>
+                        <input type="email" name="email"
+                               value="{{ form.email.value|default:'' }}"
+                               placeholder="Enter Gmail address"
+                               autocomplete="email"
+                               pattern="[a-zA-Z0-9._%+-]+@gmail\.com"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password <span>*</span></label>
+                        <input type="password" name="password"
+                               placeholder="Minimum 8 characters"
+                               minlength="8"
+                               autocomplete="new-password" required>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <h3>Student Details</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Student ID <span>*</span></label>
+                        <input type="text" name="student_id"
+                               value="{{ form.student_id.value|default:'' }}"
+                               placeholder="Enter student ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Department Name <span>*</span></label>
+                        <input type="text" name="department"
+                               value="{{ form.department.value|default:'' }}"
+                               placeholder="Enter department" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number <span>*</span></label>
+                        <input type="tel" name="phone_number"
+                               value="{{ form.phone_number.value|default:'' }}"
+                               placeholder="Enter 10-digit number"
+                               pattern="[0-9]{10}"
+                               maxlength="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Father's Name <span>*</span></label>
+                        <input type="text" name="father_name"
+                               value="{{ form.father_name.value|default:'' }}"
+                               placeholder="Enter father's name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mother's Name <span>*</span></label>
+                        <input type="text" name="mother_name"
+                               value="{{ form.mother_name.value|default:'' }}"
+                               placeholder="Enter mother's name" required>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <h3>File Uploads</h3>
+
+                <div class="upload-grid">
+
+                    <div class="form-group">
+                        <label>Your Photo <span>*</span></label>
+                        <input type="file" name="photo"
+                               accept=".jpg,.jpeg,.png" required>
+                        <small>Accepted formats: JPG, JPEG, PNG</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Student ID Card <span>*</span></label>
+                        <input type="file" name="student_id_card"
+                               accept=".jpg,.jpeg,.png,.pdf" required>
+                        <small>Accepted formats: JPG, PNG, PDF</small>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="register-btn">
+                    Register as Student
+                </button>
+
+                <p class="login-link">
+                    Already have an account?
+                    <a href="{% url 'login' %}">Sign In</a>
+                </p>
+
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+
+/* Universal styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f3ff, #f8fafc);
+    color: #202124;
+}
+
+/* Navigation */
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 6%;
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+.logo {
+    color: #4935d8;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    padding: 11px 21px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.signin {
+    color: #333;
+    border: 1px solid #ddd;
+    background: white;
+}
+
+.signin:hover {
+    border-color: #5038e8;
+    color: #5038e8;
+}
+
+.signup {
+    background: #5038e8;
+    color: white;
+}
+
+.signup:hover {
+    background: #3825bd;
+    transform: translateY(-2px);
+}
+
+/* Main container */
+.main-container {
+    min-height: calc(100vh - 75px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px;
+}
+
+/* Login card */
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 42px 36px;
+    border: 1px solid #eeeaff;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(65,48,150,0.09);
+}
+
+/* Heading */
+.login-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-heading h1 {
+    font-size: 29px;
+    margin-bottom: 10px;
+    color: #222;
+}
+
+.login-heading p {
+    color: #858585;
+    font-size: 14px;
+}
+
+/* Form fields */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 23px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.form-group label span {
+    color: #e53935;
+}
+
+.form-group input {
+    width: 100%;
+    height: 49px;
+    padding: 12px 15px;
+    border: 1px solid #dedee8;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: #fcfcff;
+    transition: 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: #5038e8;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(80,56,232,0.10);
+}
+
+.form-group input::placeholder {
+    color: #aaa;
+}
+
+/* Remember me */
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0 27px;
+    font-size: 13px;
+    gap: 10px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+    cursor: pointer;
+}
+
+.remember input {
+    width: 15px;
+    height: 15px;
+    accent-color: #5038e8;
+    cursor: pointer;
+}
+
+.options a {
+    color: #5038e8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.options a:hover {
+    text-decoration: underline;
+}
+
+/* Django messages */
+.message {
+    padding: 13px 14px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.message.warning {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.message.info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* Login button */
+.login-btn {
+    width: 100%;
+    height: 49px;
+    border: none;
+    border-radius: 8px;
+    background: #5038e8;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.login-btn:hover {
+    background: #3825bd;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(80,56,232,0.22);
+}
+
+.login-btn:active {
+    transform: scale(0.98);
+}
+
+/* Register link */
+.register-link {
+    text-align: center;
+    margin-top: 27px;
+    font-size: 14px;
+    color: #777;
+}
+
+.register-link a {
+    color: #5038e8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 12px 15px;
+        min-height: 65px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .nav-buttons {
+        gap: 7px;
+    }
+
+    .nav-buttons a {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .main-container {
+        min-height: calc(100vh - 65px);
+        padding: 25px 15px;
+    }
+
+    .login-card {
+        padding: 32px 22px;
+        border-radius: 13px;
+    }
+
+    .login-heading h1 {
+        font-size: 24px;
+    }
+
+    .login-heading p {
+        font-size: 13px;
+    }
+
+    .options {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .nav-buttons a {
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .login-card {
+        padding: 27px 17px;
+    }
+
+    .options {
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

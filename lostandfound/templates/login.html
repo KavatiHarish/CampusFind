@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System - Login</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <h2 class="logo">Student Management System</h2>
+
+        <div class="nav-buttons">
+            <a href="{% url 'login' %}" class="signin">Sign In</a>
+            <a href="{% url 'register' %}" class="signup">Sign Up</a>
+        </div>
+
+    </nav>
+
+    <main class="main-container">
+
+        <div class="login-card">
+
+            <div class="login-heading">
+                <h1>Welcome Back!</h1>
+                <p>Login to access your account</p>
+            </div>
+
+            <form method="POST" action="{% url 'login' %}">
+
+                {% csrf_token %}
+
+                <!-- Django messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="message {{ message.tags }}" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label>Email Address <span>*</span></label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="username"
+                        autofocus
+                        required
+                    >
+
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label>Password <span>*</span></label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+                <!-- Remember Me -->
+                <div class="options">
+
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        Remember Me
+                    </label>
+
+                    <a href="#" class="forgot-password">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="login-btn">
+                    Login
+                </button>
+
+                <!-- Register Link -->
+                <div class="register-link">
+                    <p>
+                        Don't have an account?
+                        <a href="{% url 'register' %}">Create Account</a>
+                    </p>
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

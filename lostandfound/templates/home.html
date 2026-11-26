@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Find</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div id="main">
+        <div id="home">
+
+            <h2 id="title">Campus Find</h2>
+
+            <form action="" method="post">
+                {% csrf_token %}
+
+                <div id="btns">
+
+                    <a href="{% url 'home' %}">
+                        <button type="button">Home</button>
+                    </a>
+
+                    <a href="{% url 'browse' %}">
+                        <button type="button">Browse</button>
+                    </a>
+
+                    <a href="{% url 'dashboard' %}">
+                        <button type="button">Dashboard</button>
+                    </a>
+
+                </div>
+
+                <a href="{% url 'report' %}">
+                    <button type="button">+Report</button>
+                </a>
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <!-- WELCOME SECTION - TOP LEFT CORNER -->
+        <div class="welcome-content">
+
+            <h2>
+                Welcome, {{ request.user.first_name|default:request.user.username }}!
+            </h2>
+
+            <p>ID: {{ student_id }}</p>
+
+        </div>
+
+
+        <!-- MAIN HERO CONTENT - CENTER -->
+        <div class="hero-content">
+
+            <h1>
+                Lost Something?<br>
+                We'll Help You Find It.
+            </h1>
+
+            <p>
+                Report lost or found items and reconnect
+                with your campus community.
+            </p>
+
+
+            <!-- SEARCH BAR -->
+            <form class="search-box"
+                  method="GET"
+                  action="{% url 'home' %}">
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search for items..."
+                    value="{{ query }}"
+                    required
+                >
+
+                <button type="submit">Search</button>
+
+            </form>
+
+
+            <!-- ACTION BUTTONS -->
+            <div class="hero-buttons">
+
+                <button
+                    type="button"
+                    class="lost-btn"
+                    onclick="window.location.href='{% url 'report' %}?type=lost'">
+
+                    I Lost Something
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="found-btn"
+                    onclick="window.location.href='{% url 'report' %}?type=found'">
+
+                    I Found Something
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH RESULTS SECTION -->
+    {% if query %}
+
+    <section class="search-results-section">
+
+        <div class="search-results-container">
+
+            <h2>Search Results</h2>
+
+            <p class="search-subtitle">
+                Showing results for "{{ query }}"
+            </p>
+
+
+            {% if search_results %}
+
+                <p class="result-count">
+                    {{ search_results|length }} matching items found.
+                </p>
+
+
+                <div class="search-results-grid">
+
+                    {% for item in search_results %}
+
+                        <div class="search-item-card">
+
+                            <!-- CARD HEADER -->
+                            <div class="search-card-header">
+
+                                <h3>{{ item.title }}</h3>
+
+                                <span class="search-status {{ item.item_type }}">
+                                    {{ item.get_item_type_display }}
+                                </span>
+
+                            </div>
+
+
+                            <!-- DESCRIPTION -->
+                            <p class="search-description">
+                                {{ item.description|default:"No description available." }}
+                            </p>
+
+
+                            <!-- ITEM IMAGE -->
+                            {% with photo=item.photos.first %}
+
+                                {% if photo %}
+
+                                    <div class="search-item-image">
+
+                                        <img
+                                            src="{{ photo.image.url }}"
+                                            alt="{{ item.title }}"
+                                        >
+
+                                    </div>
+
+                                {% else %}
+
+                                    <div class="search-no-image">
+                                        No Image Available
+                                    </div>
+
+                                {% endif %}
+
+                            {% endwith %}
+
+
+                            <!-- ITEM DETAILS -->
+                            <div class="search-details">
+
+                                <p>
+                                    <strong>Category:</strong>
+                                    {{ item.category }}
+                                </p>
+
+                                <p>
+                                    <strong>Brand:</strong>
+                                    {{ item.brand|default:"Not specified" }}
+                                </p>
+
+                                <p>
+                                    <strong>Color:</strong>
+                                    {{ item.color|default:"Not specified" }}
+                                </p>
+
+                                <p>
+                                    <strong>Location:</strong>
+                                    {{ item.location|default:"Not specified" }}
+                                </p>
+
+                                <p>
+                                    <strong>Date:</strong>
+                                    {{ item.item_date|default:"Not specified" }}
+                                </p>
+
+                                <p>
+                                    <strong>Report Status:</strong>
+                                    {{ item.get_status_display }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+            {% else %}
+
+                <div class="search-empty">
+
+                    <h3>No Matching Items Found!</h3>
+
+                    <p>
+                        We couldn't find any items matching "{{ query }}".
+                        Try searching with another name.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</body>
+</html>

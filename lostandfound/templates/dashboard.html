@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+
+    <header class="header">
+
+        <div class="header-left">
+
+            <div class="logo">SMS</div>
+
+            <div class="brand">
+                <h2>Student Management System</h2>
+                <p>Manage your students efficiently</p>
+            </div>
+
+        </div>
+
+        <!-- Header Right Section -->
+
+        <div class="header-actions">
+
+            <div class="student-count">
+                {{ total_students }} Students Registered
+            </div>
+
+            <!-- Secure Logout Form -->
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="logout-btn">
+                    <span>↪</span> Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Container -->
+
+    <main class="container">
+
+        <!-- Navigation -->
+
+        <nav class="navigation">
+
+            <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
+
+            <a href="#">Students</a>
+
+            <a href="{% url 'register' %}">Add Student</a>
+
+        </nav>
+
+
+        <!-- Welcome Banner -->
+
+        <section class="welcome-banner">
+
+            <div class="welcome-icon">🎓</div>
+
+            <div>
+                <h1>Student Management System</h1>
+                <p>Welcome back! Here's your dashboard overview.</p>
+            </div>
+
+        </section>
+
+
+        <!-- Statistics Cards -->
+
+        <section class="stats-container">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <p>Total Students</p>
+                    <span class="icon blue">♧</span>
+                </div>
+
+                <h2>{{ total_students }}</h2>
+
+                <p class="stat-description">Registered students</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <p>Today's Registrations</p>
+                    <span class="icon green">↗</span>
+                </div>
+
+                <h2>{{ today_students }}</h2>
+
+                <p class="stat-description">Students registered today</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <p>This Month</p>
+                    <span class="icon red">♧</span>
+                </div>
+
+                <h2>{{ month_students }}</h2>
+
+                <p class="stat-description">Monthly registrations</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <p>Total Departments</p>
+                    <span class="icon purple">▣</span>
+                </div>
+
+                <h2>{{ total_departments }}</h2>
+
+                <p class="stat-description">Unique departments</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Quick Actions -->
+
+        <section class="quick-actions">
+
+            <div class="section-heading">
+
+                <h3>Quick Actions</h3>
+
+                <p>Common tasks you might want to perform</p>
+
+            </div>
+
+
+            <div class="actions-container">
+
+                <a href="{% url 'browse' %}" class="action-card">
+
+                    <span class="action-icon blue">♧</span>
+
+                    <h3>View All Students</h3>
+
+                    <p>Browse and manage student records</p>
+
+                </a>
+
+
+                <a href="{% url 'register' %}" class="action-card">
+
+                    <span class="action-icon green">🎓</span>
+
+                    <h3>Add New Student</h3>
+
+                    <p>Register a new student</p>
+
+                </a>
+
+
+                <a href="#" class="action-card">
+
+                    <span class="action-icon purple">▣</span>
+
+                    <h3>Manage Courses</h3>
+
+                    <p>Course management coming soon</p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recently Registered Students -->
+
+        <section class="quick-actions">
+
+            <div class="section-heading">
+                <h3>Recently Registered Students</h3>
+                <p>Latest 5 students who registered</p>
+            </div>
+
+            <div class="recent-students">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Student ID</th>
+                            <th>Department</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in recent_students %}
+
+                        <tr>
+
+                            <td>
+                                {{ student.user.first_name }}
+                                {{ student.user.last_name }}
+                            </td>
+
+                            <td>{{ student.user.email }}</td>
+
+                            <td>{{ student.student_id }}</td>
+
+                            <td>{{ student.department }}</td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="4">No students registered yet.</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 Student Management System. Built with Django.
+        </p>
+
+        <p>
+            Total Registered Students: {{ total_students }}
+        </p>
+
+    </footer>
+
+</body>
+</html>
